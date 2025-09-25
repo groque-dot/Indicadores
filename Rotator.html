@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Rotador Power BI</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+    iframe {
+      width: 100%;
+      height: 100vh;
+      border: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out; /* transición de 1 segundo */
+    }
+    iframe.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="powerbiFrame" src=""></iframe>
+
+<script>
+  const pages = [
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=e00911bfd6a1cfcf2819",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=bb2738304cbded406449",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=dec2bc4662c9d810c159",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=ae630b87b700590dda27",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=e46cecba9d891a943025",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=1670d80cc8da04360a30",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=836e8261ac3600395bd7",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=b9bae60a912694e79b75",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=edfb27676165d9b637c9",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=47bab51a3a3c22173a22",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=6f26c274034963977ec7",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=49a9c91a6691b7e290a3",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=f3aa9c17698eddd20a59",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=051f35ee17d6096bee4b",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=7839da2ee7d4210690c4",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=023cccd645aa81379f96",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=4bebee2332d7d9687b95",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=c8364c3e461a7bfb3763",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=fc4fc4b7a92392894a41",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=40eb23dcf3298a7541b3",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=23d43f5308c215df9d4f",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=04066d3e942c5809bfd0",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=d6ebd032beea29f51f14",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=9c6c2ffa395e793e0829",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=8037d1e021477524906a",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=4d82f313ea7a5c61c3b7",
+    "https://app.powerbi.com/view?r=eyJrIjoiNjhmMTY3N2MtOTVkMy00MjMwLWIwMGMtNjAxNTY0MzlhOGRkIiwidCI6ImZkZjFiMDdkLTRjZDAtNDk5YS04YzVjLTlmMWM1MWY4ZTFiMCJ9&pageName=f10af5635c6ae1335335"
+  ];
+
+  let i = 0;
+  const intervaloSegundos = 20;
+  const iframe = document.getElementById("powerbiFrame");
+
+  function mostrarPagina(url) {
+    iframe.classList.remove("visible"); // empieza el fade out
+    setTimeout(() => {
+      iframe.src = url; // cambiar la página
+    }, 1000); // esperar a que termine fade out
+  }
+
+  iframe.addEventListener("load", () => {
+    iframe.classList.add("visible"); // fade in cuando carga
+  });
+
+  // Cargar la primera
+  mostrarPagina(pages[0]);
+
+  setInterval(() => {
+    i = (i + 1) % pages.length;
+    mostrarPagina(pages[i]);
+  }, intervaloSegundos * 1000);
+</script>
+</body>
+</html>
